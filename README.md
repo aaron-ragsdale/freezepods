@@ -2,6 +2,12 @@
 
 A free, static GitHub Pages website for students to invent physical reaction and memory games with either Google Blockly or a JavaScript editor. No React build, npm install, server, firmware compiler, or account is needed for **simulation**.
 
+## Get started
+
+[**Open FreezePods**](https://aaron-ragsdale.github.io/freezepods/) · [**Download preprogrammed HEX**](https://aaron-ragsdale.github.io/freezepods/firmware/microbit-bluetooth.hex) · [**Flash micro:bit**](https://microbit.org/tools/webusb-hex-download-tool/)
+
+Virtual pods need no firmware. For physical pods, install the ready-to-use Bluetooth HEX once on each micro:bit. No MakeCode project, manual programming, or firmware compilation is needed for normal setup.
+
 ## Build physical FreezePods
 
 [3D-printable enclosure, CAD files, and illustrated assembly guide](enclosure/README.md). The housing uses a simple press-fit lid and interchangeable 58 mm or 80 mm free-sliding ring pushers without extra fasteners.
@@ -72,9 +78,13 @@ The main Blockly categories are **Games**, **Pod Inputs**, **Pod Outputs**, **Ti
 
 ### Simple firmware setup
 
-The current source at [firmware/main.ts](firmware/main.ts) enables Bluetooth Button, LED, I/O Pin, accelerometer, compass, and temperature services, without Radio. Students do not need to install or modify firmware for each new game. The source is not itself a compiled HEX and does not change a HEX already flashed onto a board.
+1. Open [FreezePods](https://aaron-ragsdale.github.io/freezepods/) in desktop Chrome or Edge and click **Download HEX** at the top of the page (or [download the preprogrammed firmware directly](https://aaron-ragsdale.github.io/freezepods/firmware/microbit-bluetooth.hex)).
+2. Connect a micro:bit to your computer with a USB data cable.
+3. Click **Flash micro:bit** to open the [official WebUSB HEX Download Tool](https://microbit.org/tools/webusb-hex-download-tool/), select the downloaded `microbit-bluetooth.hex`, and follow its instructions.
+4. Reset the board once if needed, return to FreezePods, choose **Physical micro:bits**, and click **Connect micro:bit**. Repeat for each board (1–4).
+5. Try a Reaction Game to check button A/B input and LED output.
 
-See [firmware/README.md](firmware/README.md) for the one-time setup and [the official WebUSB HEX Download Tool](https://microbit.org/tools/webusb-hex-download-tool/) for installing a compiled HEX.
+The same firmware is reused for every game; students do not need to reflash when changing Blockly or JavaScript programs. See the [firmware setup guide](firmware/README.md) for details. [Firmware source](firmware/main.ts) is available for developers who want to customize and rebuild it.
 
 ## Sounds, countdowns, and game effects
 
@@ -147,37 +157,15 @@ Use **Pods & Colors → set pod [number] color to [color]**. Insert a Math numbe
 | `app.js` | Custom Blockly blocks, interpreter, simulation, Bluetooth and restricted parent bridge |
 | `editor.js` | JavaScript editor, starter programs and sandboxed game runner |
 | `README.md` | This guide |
+| `firmware/microbit-bluetooth.hex` | Preprogrammed Bluetooth firmware, ready to flash |
 | `firmware/main.ts` | Minimal MakeCode source for Bluetooth input and LED matrix output |
 | `firmware/README.md` | Setup and troubleshooting guide for physical micro:bits |
 
 ## One-micro:bit setup and troubleshooting
 
-If Chrome shows your micro:bit but FreezePods still reports **0 ready**, Chrome device selection alone does not mean the board exposes the Bluetooth Button Service. A paired device may be in pairing mode without running a program that starts the required services.
+Follow the simple firmware setup above. You only need one board to test a Reaction Game. If Chrome shows your device but FreezePods reports **0 ready**, confirm you flashed the [provided HEX](https://aaron-ragsdale.github.io/freezepods/firmware/microbit-bluetooth.hex), reset the board once, and reconnect in **Physical micro:bits** mode. Chrome device selection alone does not mean the required Bluetooth services are ready.
 
-1. Go to [MakeCode](https://makecode.microbit.org/), create a new program, and add the **Bluetooth extension**.
-2. In MakeCode's JavaScript editor, use:
-
-   ```typescript
-   bluetooth.startButtonService()
-   bluetooth.startLEDService()
-   basic.showIcon(IconNames.Heart)
-   ```
-
-3. For initial testing, set MakeCode's Bluetooth security/pairing setting to **No Pairing Required**. Download the program to the micro:bit by USB and reset it so that the heart program is running.
-4. On FreezePods, choose **micro:bit Bluetooth (test mode)**, select **Connect micro:bit**, and select the device from Chrome's chooser. You need only **one** board.
-5. The diagnostics below the connection counter now show the stage: device selected, GATT connected, Button Service, and LED matrix. With one board ready, press A/B to confirm input and launch a Reaction game. Random targets use that board only.
-
-If it still fails, copy the **Setup stopped** diagnostic and the **See game events** log. The exact error tells us whether discovery, GATT or firmware services are the blocker.
-
-## Downloading and testing FreezePods firmware
-
-A compiled firmware file named `microbit-bluettoth.hex` is currently being tested. **It has not been added to this repository or confirmed as the release firmware yet.** The source code lives at [firmware/main.ts](firmware/main.ts).
-
-If you already have a compiled `.hex` file, you can install it onto a micro:bit using the official [micro:bit WebUSB HEX Download Tool](https://microbit.org/tools/webusb-hex-download-tool/). Connect your micro:bit by USB, select the HEX file, and follow the tool's instructions. This tool **flashes** compiled firmware; it does not compile the TypeScript source.
-
-After flashing, reset the board once, connect it from the [FreezePods website](https://aaron-ragsdale.github.io/freezepods/) using **micro:bit Bluetooth (test mode)**, and check the game lights and button presses. Once the candidate firmware passes these checks, it can be added to the `firmware/` folder with a direct download link.
-
-See the [full firmware setup instructions](firmware/README.md).
+The connection diagnostics report device selection, GATT connection, Button Service, and LED matrix support. Press A/B to check input. If setup fails, copy the **Setup stopped** diagnostic and **See game events** log for troubleshooting.
 
 ## LED troubleshooting and one-time firmware
 
@@ -189,7 +177,7 @@ Physical micro:bit LEDs use the built-in monochrome 5×5 display, not the simula
 
 The website serializes writes per device to avoid overlapping Bluetooth LED commands.
 
-The repository includes a reusable MakeCode program at **[firmware/main.ts](firmware/main.ts)** and detailed [one-time flashing instructions](firmware/README.md). Once you have compiled a `.hex` file in MakeCode, you can flash it to additional micro:bits with the official [micro:bit WebUSB HEX Download Tool](https://microbit.org/tools/webusb-hex-download-tool/). The WebUSB tool flashes an existing HEX file; it does not compile the source. That program starts the Bluetooth Button and LED services, then leaves the display clear rather than showing a permanent heart. We have included the firmware **source**, not a compiled HEX; compile and flash it through MakeCode. Once flashed, the same firmware is used by all student games.
+The repository includes the [preprogrammed HEX](https://aaron-ragsdale.github.io/freezepods/firmware/microbit-bluetooth.hex) and [one-time flashing instructions](firmware/README.md). No compilation is needed. Flash the same file onto each additional micro:bit using the official [WebUSB HEX Download Tool](https://microbit.org/tools/webusb-hex-download-tool/). Developers can optionally customize the MakeCode source at [firmware/main.ts](firmware/main.ts).
 
 If a browser reports that Bluetooth LED writes succeeded but the lights do not change, first flash the minimal firmware, reset once, reconnect, and try the LED test. Browser command success alone does not establish that physical LEDs illuminated.
 
