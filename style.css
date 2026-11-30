@@ -39,3 +39,13 @@
 .duel-scores strong{font-size:20px;margin-left:9px}
 .duel-scores small{color:#758597}
 @media(max-width:750px){.pixel-strip{gap:2px;width:74px;grid-template-columns:repeat(6,1fr)}.pixel{border-radius:2px}.duel-scores{padding:0 14px 14px}.duel-scores small{width:100%}}
+
+
+/* Studio-inspired Blockly appearance; scoped to the game editor. */
+#blockly .blocklyToolboxDiv{min-width:170px;padding:10px 6px;border-right:1px solid #dce5ef}
+#blockly .blocklyTreeRow{height:38px;margin:4px 2px;border-radius:8px;display:flex;align-items:center}
+#blockly .blocklyTreeLabel{font-size:14px;font-weight:700}
+#blockly .blocklyTreeRow:not(.blocklyTreeSelected):hover{background:#eaf0f7}
+#blockly .blocklyFlyoutLabelText{font-weight:700}
+#blockly .blocklyFlyoutBackground{stroke:#dce5ef;stroke-width:1px}
+@media(max-width:750px){#blockly .blocklyToolboxDiv{min-width:130px;padding:6px 3px}#blockly .blocklyTreeLabel{font-size:12px}#blockly .blocklyTreeRow{height:34px;margin:3px 1px}}
