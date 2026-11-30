@@ -2,26 +2,20 @@
 
 FreezePods is a browser-based game builder that uses **1–4 micro:bits as physical pods**. You only need to flash a compatible Bluetooth HEX once per device. Students can create new games in Blockly or JavaScript without reflashing the board.
 
-## One-time setup
+## One-time setup (no programming required)
 
-1. Open [Microsoft MakeCode](https://makecode.microbit.org/) and choose a micro:bit project.
-2. Add the **Bluetooth** extension. Do not enable the **Radio** extension.
-3. Switch to JavaScript and paste the source from [main.ts](main.ts):
+1. Open [FreezePods](https://aaron-ragsdale.github.io/freezepods/) in desktop Chrome or Edge.
+2. Click **Download HEX** in the header, or [download microbit-bluetooth.hex directly](https://aaron-ragsdale.github.io/freezepods/firmware/microbit-bluetooth.hex). This file is already compiled and ready to flash.
+3. Connect your micro:bit using a USB data cable.
+4. Click **Flash micro:bit** in the FreezePods header or open the [official micro:bit WebUSB HEX Download Tool](https://microbit.org/tools/webusb-hex-download-tool/). Select the downloaded HEX and follow the flashing instructions.
+5. Reset the board once if needed. Return to FreezePods, select **Physical micro:bits**, and click **Connect micro:bit**. Choose the device in the Bluetooth chooser.
+6. Try a Reaction Game and check button A/B input and LED output. Repeat the setup for each additional micro:bit (up to four).
 
-   ```typescript
-   bluetooth.startButtonService()
-   bluetooth.startLEDService()
-   bluetooth.startIOPinService()
-   bluetooth.startAccelerometerService()
-   bluetooth.startMagnetometerService()
-   bluetooth.startTemperatureService()
-   basic.clearScreen()
-   ```
+**You do not need MakeCode, the Bluetooth extension, or a firmware compiler to use the provided HEX.** Flash it once per board and reuse it for all games.
 
-4. For this supervised classroom setup, select **No Pairing Required** in the MakeCode Bluetooth settings. This trades Bluetooth authentication for easier connection, so consider the classroom environment before deployment.
-5. Download the compiled `.hex` and flash via USB. You can use the [official micro:bit WebUSB HEX Download Tool](https://microbit.org/tools/webusb-hex-download-tool/). The tool flashes a HEX; it does not compile MakeCode source.
-6. Reset the device **once**, not three times. A blank screen is expected because the website controls the LED display.
-7. Open [FreezePods](https://aaron-ragsdale.github.io/freezepods/) in Chrome or Edge. Choose **Physical micro:bits**, connect the device, and try a Reaction Game.
+## Optional: customize firmware (developers only)
+
+The MakeCode source is available in [main.ts](main.ts). If you want to rebuild it, use a MakeCode project with the Bluetooth extension and without Radio, and configure Bluetooth security for your deployment. No Pairing Required trades authentication for simpler connection; consider the classroom environment. The WebUSB tool installs compiled HEX files, not TypeScript source.
 
 ## What the firmware supports
 
@@ -32,7 +26,7 @@ FreezePods is a browser-based game builder that uses **1–4 micro:bits as physi
 
 The sound effects in FreezePods come from the **browser**, not the micro:bit speaker. We deliberately do **not** include custom Bluetooth UART sound commands, NeoPixel strip drivers, or Radio in this basic firmware.
 
-**Important:** The latest `main.ts` is source code. A previously compiled HEX only has whatever services were enabled when it was built. If you changed the firmware or its services, compile it again. The site can detect missing optional services and report that capability as unavailable.
+**Important:** The provided HEX is the recommended starting point. Optional GPIO and sensor capabilities depend on the services actually present in the flashed firmware; the site can report unavailable services. Only developers changing firmware source or services need to compile a new HEX.
 
 ## Hardware notes
 
