@@ -1,41 +1,56 @@
-# FreezePods enclosure
+# FreezePods enclosure — V12
 
-A hardware-free, 3D-printable housing for a BBC micro:bit. This revision combines the V5 straight-support base, V4 press-fit lid and V6 larger pusher. Both pusher sizes fit the same lid.
+A screw-free, 3D-printable micro:bit reaction pod. V12 is the design selected after physical prototype testing.
 
-![Conceptual exploded assembly](graphics/exploded-assembly.svg)
+![Exploded assembly](graphics/exploded-assembly.svg)
 
-## Models
+## Printable models
 
-| File | Purpose | Quantity per pod |
-|---|---|---|
-| [Base STL](FreezePods_base.stl) | Holds the micro:bit and battery pack | 1 |
-| [Lid STL](FreezePods_lid.stl) | Continuous press-fit rim, LED window and two guide holes | 1 |
-| [58 mm pusher STL](FreezePods_pusher_58mm.stl) | Smaller, lighter pressing surface | Choose 1 pusher |
-| [80 mm pusher STL](FreezePods_pusher_80mm.stl) | Larger target for fast reaction games | Choose 1 pusher |
-| [Editable OpenSCAD source](FreezePods.scad) | Parametric model for all parts | Optional |
+| Model | Purpose |
+|---|---|
+| [Base STL](FreezePods_base.stl) | Four straight supports with L-shaped locating lips and battery connector clearance |
+| [Lid STL](FreezePods_lid.stl) | Press-fit rim, LED window and aligned guide holes |
+| [58 mm pusher STL](FreezePods_pusher_58mm.stl) | Smaller flat-contact ring |
+| [80 mm pusher STL](FreezePods_pusher_80mm.stl) | Larger flat-contact ring |
+| [OpenSCAD source](FreezePods.scad) | Editable parametric CAD |
 
-Both pushers have a 31 mm inner opening, 4.5 mm ring thickness and identical smooth 5.5 mm legs. The 7 mm guide holes provide 0.75 mm radial clearance. No hooks, bolts, springs or inserts are needed.
+Print one base, one lid and either pusher. Both sizes use the same base and lid.
 
-## Printing
+## Dimensions
 
-PETG is a useful starting material; PLA can also be tested. Suggested settings: 0.2 mm layer height, 0.4 mm nozzle, four walls and 20% infill. Print the base floor-down, lid outer face-down and pusher ring face-down with its legs pointing upward. Check the slicer preview before printing, especially the lid's internal shoulder. Print one pod first.
+All dimensions are in mm.
 
-## Assembly
+| Parameter | V12 |
+|---|---:|
+| Base diameter | 90 |
+| Lid diameter | 95 |
+| Board pocket | 51.8 × 41.8 |
+| Pusher outside diameter | 58 or 80 |
+| Pusher inside diameter | 31 |
+| Ring thickness | 4.5 |
+| Flat leg length | 5.33 |
+| Leg diameter | 6.2 |
+| Guide diameter | 6.6 |
+| Radial sliding clearance | 0.2 |
+| Left guide center (X,Y) | (-20.75, -0.35) |
+| Right guide center (X,Y) | (18.55, -0.35) |
 
-1. Place the battery pack in the base, connect it to the micro:bit and route the wire without pinching it.
-2. Seat the board LED face up, USB toward the top. The connector-side standoff is narrowed to clear the beige battery socket on the underside. The other three standoffs retain their original footprint; all four are straight and supported from the floor.
-3. Press the lid onto the base until its internal shoulder seats on the rim.
-4. Lower either pusher into the two guide holes from above. The legs should slide freely and rest on the A/B buttons without activating them.
-5. Test gentle taps at different points around the ring. Confirm the button springs return the pusher and neither button stays activated.
+Coordinates are for the LED face up with USB toward +Y. The right guide was shifted 0.8 mm from V11, and both legs were extended 0.25 mm. The base is unchanged from V10.
 
-## Dimensions and customization
+## Printing and assembly
 
-All dimensions are in mm. The base is 90 mm in diameter; the lid is 95 mm. The nominal board pocket is 53.2 × 43.2 mm. Three supports are 8 × 8 mm and the connector-side support is 4.2 × 8 mm before the board pocket is cut. Nominal lid radial clearance is 0.1 mm; nominal pusher travel is 0.65 mm.
+Suggested starting settings: 0.2 mm layers, 0.4 mm nozzle, four walls, 20% infill; PLA or PETG. Check slicer preview for the lid shoulder. Print the base floor-down, lid outer face-down, and pusher ring face-down with legs upward.
 
-Open the source in [OpenSCAD](https://openscad.org/). Choose `part="base"`, `part="lid"` or `part="pusher"`, set `ring_od=58` or `ring_od=80` for the pusher, render (F6) and export STL. The default assembly preview uses the 80 mm pusher. Adjust fit, connector-side support width, button height and travel for your actual board and printer.
+1. Connect the battery pack and route the cable in the base.
+2. Seat the micro:bit face up with the battery connector above the narrowed support.
+3. Align the LED window and button holes, then press the lid onto the base.
+4. Lower the flat pusher legs through the guide holes. No fasteners, hooks or separate springs are required.
+5. Check button activation and free return using gentle taps around the ring. Do not force the ring down if the switches bottom out first.
 
-## Prototype notes
+The design was selected by the builder after iterative fit testing; other printers, materials and board revisions may require tolerance adjustments. Nominal available travel is 0.43 mm, calculated from the earlier STEP height assumption rather than measured switch travel. Verify each assembled pod before use.
 
-Physical fit, switch return, connector clearance and press-fit tolerance have not yet been confirmed. The larger ring gives about 2.3 times the nominal pressing area, but may rock or bind more under off-center loading and may weigh enough to preload the switches. Test both sizes before making a batch. Do not force the buttons or lid. The board dimensions were based on a V1.5 drawing; the connector-side change was informed by a V2 board photo. Verify actual board revision and switch dimensions.
+## Customize
 
-[Back to the game lab](../README.md)
+Open the source in [OpenSCAD](https://openscad.org/). Set `part` to `base`, `lid`, `pusher`, `coupon` or `assembly`. Set `ring_od` to 58 or 80 for the desired pusher. Render with F6 and export STL. The coupon is a guide-fit test only. The board pocket dimensions are independent of the nominal board preview geometry.
+
+[Back to FreezePods Game Lab](../README.md)
